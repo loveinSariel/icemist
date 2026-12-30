@@ -1,11 +1,11 @@
-/* Icemist 5.0 service worker: cache static shell only; never touch user data. */
-const CACHE_NAME = 'icemist5-shell-v5-acceptance2';
+/* Icemist 8.0 service worker: cache static shell only; never touch user data. */
+const CACHE_NAME = 'icemist8-shell-v1';
 const SHELL = ['./', './index.html', './css/tokens.css', './css/app.css', './js/app.js', './assets/favicon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith('icemist4-shell-') || key.startsWith('icemist5-shell-')) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith('icemist4-shell-') || key.startsWith('icemist5-shell-') || key.startsWith('icemist7-shell-') || key.startsWith('icemist8-shell-')) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request = event.request;

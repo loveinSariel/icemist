@@ -515,7 +515,7 @@ function renderImportPreview(snapshot, file) {
   const mediaCount=JSON.stringify(snapshot).match(/data:image\//g)?.length||0;
   const preview=$('#backup-import-preview');
   preview.hidden=false;
-  preview.innerHTML=`<strong>已识别完整备份：${escapeHTML(file.name)}</strong><div class="data-preview-grid"><span>聊天消息 <b>${messages}</b></span><span>自定义内容 <b>${libraryCount}</b></span><span>图片资源 <b>${mediaCount}</b></span><span>文件大小 <b>${formatBytes(file.size)}</b></span></div><p class="muted-note">确认导入后，会用这份备份完整替换当前 Icemist 5.0 数据。导入前请先导出当前备份，避免覆盖后无法找回。</p>`;
+  preview.innerHTML=`<strong>已识别完整备份：${escapeHTML(file.name)}</strong><div class="data-preview-grid"><span>聊天消息 <b>${messages}</b></span><span>自定义内容 <b>${libraryCount}</b></span><span>图片资源 <b>${mediaCount}</b></span><span>文件大小 <b>${formatBytes(file.size)}</b></span></div><p class="muted-note">确认导入后，会用这份备份完整替换当前 Icemist 8.0 数据。导入前请先导出当前备份，避免覆盖后无法找回。</p>`;
   $('#confirm-backup-import').disabled=false;
 }
 
@@ -624,7 +624,7 @@ export function initDataManager() {
   $('#confirm-legacy-import')?.addEventListener('click',async()=>{
     if(!pendingLegacyScan)return;
     const preview=pendingLegacyScan.preview;
-    if(!window.confirm(`确认把旧版本数据合并到当前 Icemist 5.0 吗？\n\n检测到 ${preview.localKeys} 个旧键值、${preview.idbEntries} 条旧数据库/媒体记录。\n\n旧数据不会被删除；识别不了的字段会放入迁移存档。`))return;
+    if(!window.confirm(`确认把旧版本数据合并到当前 Icemist 8.0 吗？\n\n检测到 ${preview.localKeys} 个旧键值、${preview.idbEntries} 条旧数据库/媒体记录。\n\n旧数据不会被删除；识别不了的字段会放入迁移存档。`))return;
     try {
       const migrated=convertLegacySources(pendingLegacyScan);
       const existingArchive=state.get('data.legacyArchive')||{};

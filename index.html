@@ -8,8 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Icemist">
-  <meta name="description" content="Icemist 5.0 — 一份属于两个人的传讯记录。">
-  <title>Icemist 5.0</title>
+  <meta name="description" content="Icemist 8.0 — 一份属于两个人的传讯记录。">
+  <title>Icemist 8.0</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -99,6 +99,7 @@
         </div>
         <input id="chat-image-input" type="file" accept="image/*" hidden>
         <form id="chat-compose-form" class="chat-compose-form">
+          <div id="chat-compose-quote" class="chat-compose-quote" hidden></div>
           <textarea id="chat-compose-input" rows="1" maxlength="2000" placeholder="发消息…" aria-label="消息内容"></textarea>
           <button class="primary-button chat-send-button" type="submit">发送</button>
         </form>
@@ -231,7 +232,7 @@
             <button type="button" role="tab" aria-selected="false" data-pref-tab-group="data" data-pref-tab="migration">旧版本迁移</button>
             <button type="button" role="tab" aria-selected="false" data-pref-tab-group="data" data-pref-tab="storage">存储空间</button>
           </nav>
-          <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="backup"><section class="settings-group data-management-group"><strong class="data-subheading">全量备份</strong><p class="muted-note">完整保存当前全部数据，包括聊天记录、图片、主字卡、分组权重、表情素材、朋友圈、日记、信箱、纪念日、占卜历史、游戏成绩、主题和全部设置。此文件用于完整恢复或迁移。</p><button class="primary-button data-action-button" type="button" data-action="export-full-backup">导出全量备份</button><label class="field-label" for="full-backup-file">导入 Icemist 5.0 / 4.0 / 3.0 全量备份</label><input id="full-backup-file" name="fullBackupFile" class="text-input data-file-input" type="file" accept=".json,application/json"><div id="backup-import-preview" class="data-preview" hidden></div><button id="confirm-backup-import" class="soft-button data-action-button" type="button" disabled>确认导入并替换当前数据</button></section><section class="settings-group data-management-group"><strong class="data-subheading">文本备份</strong><p class="muted-note">备份聊天记录、朋友圈动态与评论、收发信件、双方日记、公告文案、字卡文字及其他可读取的文本内容。不包含图片、语音、视频等媒体附件。文本备份用于阅读与文字存档，不作为全量恢复文件。</p><button class="soft-button data-action-button" type="button" data-action="export-text-backup">导出文本备份</button></section></section>
+          <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="backup"><section class="settings-group data-management-group"><strong class="data-subheading">全量备份</strong><p class="muted-note">完整保存当前全部数据，包括聊天记录、图片、主字卡、分组权重、表情素材、朋友圈、日记、信箱、纪念日、占卜历史、游戏成绩、主题和全部设置。此文件用于完整恢复或迁移。</p><button class="primary-button data-action-button" type="button" data-action="export-full-backup">导出全量备份</button><label class="field-label" for="full-backup-file">导入 Icemist 8.0 / 7.0 / 5.0 / 4.0 / 3.0 全量备份</label><input id="full-backup-file" name="fullBackupFile" class="text-input data-file-input" type="file" accept=".json,application/json"><div id="backup-import-preview" class="data-preview" hidden></div><button id="confirm-backup-import" class="soft-button data-action-button" type="button" disabled>确认导入并替换当前数据</button></section><section class="settings-group data-management-group"><strong class="data-subheading">文本备份</strong><p class="muted-note">备份聊天记录、朋友圈动态与评论、收发信件、双方日记、公告文案、字卡文字及其他可读取的文本内容。不包含图片、语音、视频等媒体附件。文本备份用于阅读与文字存档，不作为全量恢复文件。</p><button class="soft-button data-action-button" type="button" data-action="export-text-backup">导出文本备份</button></section></section>
           <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="migration" hidden><section class="settings-group data-management-group"><strong class="data-subheading">初版 / 1.0 旧数据迁移</strong><p class="muted-note">如果旧版网站在同一浏览器、同一网址下，可以扫描本机旧存储；也可选择旧版 JSON 备份文件。迁移前会展示识别结果。</p><label class="field-label" for="legacy-backup-file">选择旧版 JSON 备份</label><input id="legacy-backup-file" name="legacyBackupFile" class="text-input data-file-input" type="file" accept=".json,application/json"><button class="soft-button data-action-button" type="button" data-action="scan-legacy">扫描本机旧版本数据</button><div id="legacy-scan-preview" class="data-preview" hidden></div><button id="confirm-legacy-import" class="soft-button data-action-button" type="button" disabled>确认迁移旧版本数据</button></section></section>
           <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="storage" hidden><section class="settings-group data-management-group"><strong class="data-subheading">本机存储用量</strong><p id="storage-status" class="storage-status">正在检查存储能力…</p><button class="soft-button" type="button" data-action="show-storage-usage">重新计算存储用量</button></section></section>
         </section>

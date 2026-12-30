@@ -1306,3 +1306,23 @@ body { font-size: var(--font-size, 18px); }
   .chat-partner-meta #chat-remark { font-size: 13px; }
   .chat-partner-meta .chat-partner-status { max-width: min(54vw, 220px); }
 }
+
+/* Icemist 8.0 · quoted single-message replies; scoped to the chat composer and bubbles. */
+.chat-message-body .message-action-menu .message-reply { color: var(--accent-deep); font-weight: 650; }
+.chat-quote-card { display:flex; flex-direction:column; gap:3px; width:100%; margin:0 0 8px; padding:7px 9px; border:0; border-left:3px solid var(--accent); border-radius:7px; background:color-mix(in srgb,var(--accent) 10%,transparent); color:inherit; text-align:left; cursor:pointer; }
+.chat-quote-sender { font-size:11px; font-weight:700; opacity:.82; }
+.chat-quote-preview { overflow:hidden; font-size:12px; line-height:1.4; opacity:.78; text-overflow:ellipsis; white-space:nowrap; }
+.chat-compose-form { flex-wrap:wrap; }
+.chat-compose-quote { display:flex; flex:0 0 100%; align-items:center; gap:8px; min-width:0; padding:7px 9px; border-left:3px solid var(--accent); border-radius:8px; background:color-mix(in srgb,var(--accent) 10%,transparent); }
+.chat-compose-quote[hidden] { display:none !important; }
+.chat-compose-quote-copy { display:flex; flex:1; flex-direction:column; gap:2px; min-width:0; }
+.chat-compose-quote-copy strong { color:var(--accent-deep); font-size:11px; }
+.chat-compose-quote-copy span { overflow:hidden; color:var(--text-secondary); font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.chat-compose-quote-cancel { flex:0 0 26px; width:26px; height:26px; border:0; border-radius:50%; background:transparent; color:var(--text-secondary); font-size:20px; line-height:1; cursor:pointer; }
+.chat-message.is-quote-target-highlight .chat-bubble { outline:2px solid var(--accent); outline-offset:3px; }
+.chat-call-record-shell { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; }
+.chat-call-record-shell > .chat-quote-card { width:fit-content; min-width:min(260px,82%); max-width:min(420px,92%); }
+.chat-call-record-shell .message-action-menu { position:absolute; z-index:5; left:50%; bottom:calc(100% - 7px); transform:translateX(-50%); }
+.chat-call-record-shell .chat-call-record { cursor:pointer; }
+
+.chat-call-record-shell.is-quote-target-highlight .chat-call-record { outline:2px solid var(--accent); outline-offset:3px; }

@@ -492,7 +492,7 @@ async function bootstrap() {
     initDataManager();
     state.subscribe(() => { updateProfileUI(); });
     $('#storage-status').textContent = `本地数据存储：${storage.mode === 'indexedDB' ? 'IndexedDB' : 'localStorage'} 已就绪`;
-    document.title = `${APP_META.name} 5.0`;
+    document.title = `${APP_META.name} 8.0`;
   } catch (error) {
     console.error('[Icemist] 初始化失败：', error);
     toast('网站初始化失败，请打开控制台查看错误信息。');

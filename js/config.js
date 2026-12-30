@@ -1,6 +1,6 @@
 export const APP_META = Object.freeze({
   name: 'Icemist',
-  version: '5.0.0',
+  version: '8.0.0',
   schemaVersion: 1,
   partnerDefaultName: '齐司礼'
 });

@@ -1,9 +1,9 @@
 {
-  "name": "icemist-5",
-  "version": "5.0.0",
+  "name": "icemist-8",
+  "version": "8.0.0",
   "private": true,
   "type": "module",
-  "description": "Icemist 5.0 final candidate for GitHub Pages and device testing",
+  "description": "Icemist 8.0 quote-reply release for GitHub Pages and device testing",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "check": "node --check js/app.js && node --check js/modules/chat.js && node --check js/modules/games.js && node --check js/modules/social.js && node --check js/modules/data-manager.js && node --check js/core/state.js && node --check js/core/theme.js"

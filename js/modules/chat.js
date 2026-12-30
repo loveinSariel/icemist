@@ -30,6 +30,7 @@ let activeLibraryVibeTab = 'pokes';
 let activePokeOwner = 'partner';
 let activeLibrarySearch = '';
 let activeLibraryGroup = 'all';
+let pendingQuote = null;
 
 function toast(message) {
   const region = $('#toast-region');
@@ -90,6 +91,52 @@ export function questionnaireMarkup(questionnaire) {
   return `<div class="chat-questionnaire" aria-label="问卷"><div class="chat-questionnaire-heading"><strong>问卷</strong><span>${completed ? '已完成' : `已回答 ${answered}/${questions.length}`}</span></div>${questionMarkup}</div>`;
 }
 
+function messageQuoteType(message) {
+  if (message?.callRecord) return '通话记录';
+  if (message?.questionnaire) return '问卷';
+  if (message?.image) return message.isSticker ? '表情包' : '图片';
+  if (message?.text) return '文字';
+  return '消息';
+}
+
+function messageQuotePreview(message) {
+  if (!message) return '原消息不可用';
+  if (message.retracted) return String(message.originalText || message.text || '已撤回的消息').slice(0, 120);
+  if (message.callRecord) return `${message.callRecord.direction === 'incoming' ? '齐司礼来电' : '语音通话'} · ${message.callRecord.note || '通话记录'}`;
+  if (message.questionnaire) return '问卷';
+  if (message.image) return message.isSticker ? '[表情包]' : '[图片]';
+  return String(message.text || '[消息]').replace(/\s+/g, ' ').slice(0, 120);
+}
+
+function createQuoteSnapshot(message) {
+  if (!message?.id) return null;
+  const profile = state.get('profile') || {};
+  return {
+    messageId: String(message.id),
+    sender: message.sender || 'system',
+    senderName: message.sender === 'me' ? (profile.myName || '我') : message.sender === 'partner' ? (profile.partnerName || '齐司礼') : '系统',
+    type: messageQuoteType(message),
+    preview: messageQuotePreview(message)
+  };
+}
+
+function renderComposerQuote() {
+  const host = $('#chat-compose-quote');
+  if (!host) return;
+  if (!pendingQuote) {
+    host.hidden = true;
+    host.innerHTML = '';
+    return;
+  }
+  host.hidden = false;
+  host.innerHTML = `<div class="chat-compose-quote-copy"><strong>引用${escapeHTML(pendingQuote.senderName)}</strong><span>${escapeHTML(pendingQuote.preview)}</span></div><button type="button" class="chat-compose-quote-cancel" data-cancel-quote aria-label="取消引用">×</button>`;
+}
+
+function quoteMarkup(quote) {
+  if (!quote) return '';
+  return `<button type="button" class="chat-quote-card" data-quote-target="${escapeHTML(quote.messageId)}"><span class="chat-quote-sender">${escapeHTML(quote.senderName || (quote.sender === 'me' ? '我' : '齐司礼'))}</span><span class="chat-quote-preview">${escapeHTML(quote.preview || '消息')}</span></button>`;
+}
+
 export function renderChat() {
   const root = $('#chat-message-list');
   if (!root) return;
@@ -127,7 +174,8 @@ export function renderChat() {
       const record = message.callRecord;
       const statusLabel = ({ connected: '已接听', partner_rejected: '对方已拒绝', cancelled: '已取消呼叫', no_answer: '未接听', user_rejected: '已拒绝来电', timeout: '超时结束' })[record.status] || '通话结束';
       const duration = record.durationSeconds ? ` · ${String(Math.floor(record.durationSeconds / 60)).padStart(2, '0')}:${String(record.durationSeconds % 60).padStart(2, '0')}` : '';
-      markup.push(`<div class="chat-call-record"><span class="chat-call-record-icon">${record.status === 'connected' ? '☎' : '⌁'}</span><span><strong>${escapeHTML(record.direction === 'incoming' ? '齐司礼来电' : '语音通话')} · ${statusLabel}</strong><small>${escapeHTML(record.note || '语音通话')}${duration}</small></span><time>${formatMessageTime(message.createdAt)}</time></div>`);
+      const callQuote = quoteMarkup(message.replyTo);
+      markup.push(`<div class="chat-call-record-shell" data-call-message="${escapeHTML(message.id)}" data-message-id="${escapeHTML(message.id)}"><div class="message-action-menu" hidden><button type="button" class="message-reply" data-reply-message="${escapeHTML(message.id)}">引用回复</button><button type="button" class="message-delete" data-delete-message="${escapeHTML(message.id)}">删除</button></div>${callQuote}<div class="chat-call-record" tabindex="0" role="button" aria-label="通话记录，点击显示操作"><span class="chat-call-record-icon">${record.status === 'connected' ? '☎' : '⌁'}</span><span><strong>${escapeHTML(record.direction === 'incoming' ? '齐司礼来电' : '语音通话')} · ${statusLabel}</strong><small>${escapeHTML(record.note || '语音通话')}${duration}</small></span><time>${formatMessageTime(message.createdAt)}</time></div></div>`);
       continue;
     }
     const mine = message.sender === 'me';
@@ -142,10 +190,11 @@ export function renderChat() {
     const imageHTML = message.image ? `<img class="chat-inline-image ${message.isSticker ? 'chat-sticker-image' : ''}" src="${escapeHTML(message.image)}" alt="${message.isSticker ? '表情包' : '聊天图片'}" loading="lazy">` : '';
     const activeBadge = !mine && message.isActiveMessage && state.get('settings.activeMessageBadgeEnabled') !== false ? `<span class="active-message-badge"><span class="active-message-badge-icon">${escapeHTML(state.get('settings.activeMessageBadgeIcon') || '♥')}</span>${escapeHTML(state.get('settings.activeMessageBadge') || '主动消息')}</span>` : '';
     const readText = mine ? ` · ${message.read ? '已读' : '已发送'}` : '';
-    const bubbleContent = message.retracted
+    const quoteHTML = quoteMarkup(message.replyTo);
+    const bubbleContent = `${quoteHTML}${message.retracted
       ? `<button type="button" class="retracted-message-label" data-retraction-toggle="${escapeHTML(message.id)}">齐司礼撤回了一条消息</button><p class="retracted-message-original" data-retraction-original="${escapeHTML(message.id)}" hidden>${escapeHTML(message.originalText || '')}</p>`
-      : `${activeBadge}${questionnaireHTML}${imageHTML}${textHTML}`;
-    const actionButtons = `<div class="message-action-menu" hidden>${!mine && !message.retracted ? `<button type="button" class="message-favorite ${isFavorite ? 'is-active' : ''}" data-favorite-message="${escapeHTML(message.id)}">${isFavorite ? '取消收藏' : '收藏'}</button>` : mine ? `<button type="button" class="message-edit" data-edit-message="${escapeHTML(message.id)}">编辑</button>` : ''}<button type="button" class="message-delete" data-delete-message="${escapeHTML(message.id)}">删除</button></div>`;
+      : `${activeBadge}${questionnaireHTML}${imageHTML}${textHTML}`}`;
+    const actionButtons = `<div class="message-action-menu" hidden><button type="button" class="message-reply" data-reply-message="${escapeHTML(message.id)}">引用回复</button>${!mine && !message.retracted ? `<button type="button" class="message-favorite ${isFavorite ? 'is-active' : ''}" data-favorite-message="${escapeHTML(message.id)}">${isFavorite ? '取消收藏' : '收藏'}</button>` : mine ? `<button type="button" class="message-edit" data-edit-message="${escapeHTML(message.id)}">编辑</button>` : ''}<button type="button" class="message-delete" data-delete-message="${escapeHTML(message.id)}">删除</button></div>`;
     markup.push(`<article class="chat-message ${mine ? 'is-mine' : 'is-partner'} ${avatarHidden ? 'is-avatar-hidden' : ''} ${message.isPoke ? 'is-poke-message' : ''} ${message.retracted ? 'is-retracted' : ''}" data-message-id="${escapeHTML(message.id)}">
       <div class="chat-avatar ${mine ? myFrame : partnerFrame}">${avatarHTML(face, name || (mine ? '我' : '齐'))}</div>
       <div class="chat-message-body">
@@ -166,12 +215,14 @@ async function addMessage(sender, text, image = '', metadata = {}) {
   const messageId = metadata.id || makeId('msg');
   await state.update(draft => {
     draft.data.messages ??= [];
-    draft.data.messages.push({ id: messageId, sender, text: content, image, questionnaire: metadata.questionnaire ? structuredClone(metadata.questionnaire) : null, isSticker: Boolean(metadata.isSticker), isPoke: Boolean(metadata.isPoke), isActiveMessage: Boolean(metadata.isActiveMessage), createdAt: Date.now(), read: sender === 'partner' });
+    const replyTo = metadata.replyTo ? structuredClone(metadata.replyTo) : sender === 'me' && pendingQuote ? structuredClone(pendingQuote) : null;
+    draft.data.messages.push({ id: messageId, sender, text: content, image, questionnaire: metadata.questionnaire ? structuredClone(metadata.questionnaire) : null, isSticker: Boolean(metadata.isSticker), isPoke: Boolean(metadata.isPoke), isActiveMessage: Boolean(metadata.isActiveMessage), ...(replyTo ? { replyTo } : {}), createdAt: Date.now(), read: sender === 'partner' });
     if (sender === 'partner' && draft.settings.readReceiptsEnabled !== false) {
       draft.data.messages.forEach(message => { if (message.sender === 'me' && !message.read) message.read = true; });
     }
     if (draft.data.messages.length > 5000) draft.data.messages.splice(0, draft.data.messages.length - 5000);
   });
+  if (sender === 'me' && pendingQuote) { pendingQuote = null; renderComposerQuote(); }
   return { id: messageId };
 }
 
@@ -278,7 +329,7 @@ function schedulePartnerRetraction(messageId, active = false) {
   }, delay);
 }
 
-async function addPartnerGeneratedMessage(text, { active = false } = {}) {
+async function addPartnerGeneratedMessage(text, { active = false, replyTo = null } = {}) {
   let content = String(text || '').trim();
   if (!content) return;
   const emojiChance = Math.max(0, Math.min(100, Number(state.get('settings.emojiProbability')) || 0));
@@ -286,7 +337,7 @@ async function addPartnerGeneratedMessage(text, { active = false } = {}) {
     const emoji = await chooseAvailable('emoji');
     if (emoji?.text) content = `${content} ${emoji.text}`;
   }
-  const created = await addMessage('partner', content, '', { isActiveMessage: active });
+  const created = await addMessage('partner', content, '', { isActiveMessage: active, ...(replyTo ? { replyTo } : {}) });
   if (created?.id) schedulePartnerRetraction(created.id, active);
   const stickerChance = Math.max(0, Math.min(100, Number(state.get('settings.stickerProbability')) || 0));
   if (Math.random() * 100 < stickerChance) {
@@ -325,9 +376,11 @@ function maybeAutoReply() {
     const minCount = Math.max(1, Math.min(10, Number(settings.passiveReplyCountMin ?? 1) || 1));
     const maxCount = Math.max(minCount, Math.min(10, Number(settings.passiveReplyCountMax ?? 2) || 2));
     const count = minCount + Math.floor(Math.random() * (maxCount - minCount + 1));
+    const latestUserMessage = [...(state.get('data.messages') || [])].reverse().find(message => message.sender === 'me');
+    const replyTarget = latestUserMessage ? createQuoteSnapshot(latestUserMessage) : null;
     for (let index = 0; index < count; index += 1) {
       const answer = composePassiveReply();
-      if (answer) await addPartnerGeneratedMessage(answer);
+      if (answer) await addPartnerGeneratedMessage(answer, { replyTo: index === 0 ? replyTarget : null });
       if (index < count - 1) await new Promise(resolve => window.setTimeout(resolve, 180));
     }
   }, delay);
@@ -1622,6 +1675,7 @@ function bindCallPillDrag() {
 
 export function initChat() {
   renderChat();
+  renderComposerQuote();
   applyChatLayoutSettings();
   router.subscribe(screen => { if (screen === 'chat') { renderChat(); requestAnimationFrame(() => { const list = $('#chat-message-list'); if (list) list.scrollTop = list.scrollHeight; }); } });
   void refreshPartnerStatus();
@@ -1650,10 +1704,11 @@ export function initChat() {
     event.target.style.height = 'auto';
     event.target.style.height = `${Math.min(110, event.target.scrollHeight)}px`;
   });
-  $('#chat-message-list')?.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('chat-bubble')) { event.preventDefault(); event.target.closest('.chat-message')?.querySelector('.chat-bubble')?.click(); } });
+  $('#chat-message-list')?.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && (event.target.classList.contains('chat-bubble') || event.target.classList.contains('chat-call-record'))) { event.preventDefault(); (event.target.closest('.chat-message')?.querySelector('.chat-bubble') || event.target.closest('.chat-call-record-shell')?.querySelector('.chat-call-record'))?.click(); } });
   document.addEventListener('pointerdown', event => {
     if (event.target.closest('#chat-message-list .chat-message')) return;
-    $$('#chat-message-list .chat-message.is-actions-open').forEach(node => {
+    if (event.target.closest('#chat-message-list .chat-call-record-shell')) return;
+    $$('#chat-message-list .chat-message.is-actions-open, #chat-message-list .chat-call-record-shell.is-actions-open').forEach(node => {
       node.classList.remove('is-actions-open');
       const menu = node.querySelector('.message-action-menu');
       if (menu) menu.hidden = true;
@@ -1710,6 +1765,28 @@ export function initChat() {
       if (original) original.hidden = !original.hidden;
       return;
     }
+    const cancelQuote = event.target.closest('[data-cancel-quote]');
+    if (cancelQuote) { pendingQuote = null; renderComposerQuote(); return; }
+    const replyMessageId = event.target.closest('[data-reply-message]')?.dataset.replyMessage;
+    if (replyMessageId) {
+      const target = (state.get('data.messages') || []).find(item => item.id === replyMessageId);
+      if (!target) return;
+      pendingQuote = createQuoteSnapshot(target);
+      renderComposerQuote();
+      $('#chat-compose-input')?.focus();
+      $('#chat-compose-form')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    const quoteTargetId = event.target.closest('[data-quote-target]')?.dataset.quoteTarget;
+    if (quoteTargetId) {
+      const target = [...($('#chat-message-list')?.querySelectorAll('[data-message-id]') || [])].find(item => item.dataset.messageId === quoteTargetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('is-quote-target-highlight');
+        window.setTimeout(() => target.classList.remove('is-quote-target-highlight'), 1800);
+      } else toast('原消息已不在当前聊天记录中，但引用内容仍然保留。');
+      return;
+    }
     const editMessageId = event.target.closest('[data-edit-message]')?.dataset.editMessage;
     if (editMessageId) {
       const message = (state.get('data.messages') || []).find(item => item.id === editMessageId);
@@ -1733,9 +1810,9 @@ export function initChat() {
     }
     const favorite = event.target.closest('[data-favorite-message]')?.dataset.favoriteMessage;
     if (favorite) { const item = (state.get('data.messages') || []).find(message => message.id === favorite); if (item?.sender === 'partner') await toggleFavorite(favorite); return; }
-    const clickedArticle = event.target.closest('.chat-message');
-    const clickedBubble = event.target.closest('.chat-bubble');
-    $$('#chat-message-list .chat-message.is-actions-open').forEach(node => { if (node !== clickedArticle || !clickedBubble) { node.classList.remove('is-actions-open'); const menu = node.querySelector('.message-action-menu'); if (menu) menu.hidden = true; } });
+    const clickedArticle = event.target.closest('.chat-message, .chat-call-record-shell');
+    const clickedBubble = event.target.closest('.chat-bubble, .chat-call-record');
+    $$('#chat-message-list .chat-message.is-actions-open, #chat-message-list .chat-call-record-shell.is-actions-open').forEach(node => { if (node !== clickedArticle || !clickedBubble) { node.classList.remove('is-actions-open'); const menu = node.querySelector('.message-action-menu'); if (menu) menu.hidden = true; } });
     if (clickedArticle && clickedBubble) {
       clickedArticle.classList.toggle('is-actions-open');
       const menu = clickedArticle.querySelector('.message-action-menu');
