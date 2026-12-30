@@ -127,8 +127,9 @@ function renderMoments() {
       const replies = asArray(comment.replies);
       const replyMarkup = replies.map(reply => {
         const replyAuthor = reply.author || (reply.authorType === 'partner' ? (profile.partnerName || '齐司礼') : (profile.myName || '我'));
-        const replyPrefix = reply.authorType === 'partner' ? `${profile.partnerName || '齐司礼'} 回复 ${profile.myName || '我'}：` : `${replyAuthor}：`;
-        return `<p class="moment-comment-reply" data-moment-comment-target="${escapeHTML(post.id)}" data-comment-id="${escapeHTML(comment.id)}" data-reply-author-type="${escapeHTML(reply.authorType || 'me')}" data-reply-author="${escapeHTML(replyAuthor)}" role="button" tabindex="0"><strong>${escapeHTML(replyPrefix)}</strong><span class="moment-reply-content">${escapeHTML(reply.content || '')}</span>${reply.image ? `<img class="moment-comment-image" src="${escapeHTML(reply.image)}" alt="评论图片" loading="lazy">` : ''}<small>${formatDateTime(reply.createdAt)}</small></p>`;
+        const replyTargetAuthor = reply.replyToAuthor || comment.author || (comment.authorType === 'partner' ? (profile.partnerName || '齐司礼') : (profile.myName || '我'));
+        const replyPrefix = `${replyAuthor} 回复 ${replyTargetAuthor}：`;
+        return `<p class="moment-comment-reply" data-moment-comment-target="${escapeHTML(post.id)}" data-comment-id="${escapeHTML(comment.id)}" data-reply-author-type="${escapeHTML(reply.authorType || 'me')}" data-reply-author="${escapeHTML(replyAuthor)}" data-reply-target-author="${escapeHTML(replyTargetAuthor)}" role="button" tabindex="0"><strong>${escapeHTML(replyPrefix)}</strong><span class="moment-reply-content">${escapeHTML(reply.content || '')}</span>${reply.image ? `<img class="moment-comment-image" src="${escapeHTML(reply.image)}" alt="评论图片" loading="lazy">` : ''}<small>${formatDateTime(reply.createdAt)}</small></p>`;
       }).join('');
       return `<div class="moment-comment-thread"><p class="moment-comment-text" data-moment-comment-target="${escapeHTML(post.id)}" data-comment-id="${escapeHTML(comment.id)}" data-comment-author-type="${escapeHTML(comment.authorType || 'me')}" data-comment-author="${escapeHTML(author)}" role="button" tabindex="0"><strong>${escapeHTML(author)}：</strong>${escapeHTML(comment.content || '')}${comment.image ? `<img class="moment-comment-image" src="${escapeHTML(comment.image)}" alt="评论图片" loading="lazy">` : ''}<small>${formatDateTime(comment.createdAt)}</small></p><div class="moment-comment-replies">${replyMarkup}</div></div>`;
     }).join('') : '<p class="no-comments">还没有评论，留下第一句吧。</p>'}</div><form class="moment-comment-form" data-moment-comment-form="${escapeHTML(post.id)}"><input name="comment" maxlength="300" required placeholder="${activeReplyTarget?.postId === post.id ? `回复 ${escapeHTML(activeReplyTarget.author)}…` : '写一条评论…'}" aria-label="评论内容"><button type="submit">发送</button></form></div>`;
@@ -512,7 +513,7 @@ function bindEvents() {
       if (comment) {
         const replyAuthorType = commentTarget.dataset.replyAuthorType || commentTarget.dataset.commentAuthorType || comment.authorType || 'me';
         const replyAuthor = commentTarget.dataset.replyAuthor || commentTarget.dataset.commentAuthor || comment.author || (replyAuthorType === 'partner' ? (appStateRef.get('profile.partnerName') || '齐司礼') : '我');
-        activeReplyTarget = { postId, commentId, author: replyAuthor, replyAuthorType };
+        activeReplyTarget = { postId, commentId, author: replyAuthor, replyAuthorType, targetAuthor: replyAuthor };
         const input = document.querySelector(`[data-moment-comment-form="${CSS.escape(postId)}"] input[name="comment"]`);
         if (input) { input.placeholder = `回复 ${activeReplyTarget.author}…`; input.focus({ preventScroll: true }); }
       }
@@ -543,7 +544,7 @@ function bindEvents() {
           if (!comment) return;
           replyingToPartner = replyTarget.replyAuthorType === 'partner' || comment.authorType === 'partner';
           comment.replies = asArray(comment.replies);
-          comment.replies.push({ id: makeId('reply'), author: draft.profile.myName || '我', authorType: 'me', content, createdAt: Date.now() });
+          comment.replies.push({ id: makeId('reply'), author: draft.profile.myName || '我', authorType: 'me', replyToAuthor: replyTarget.targetAuthor || comment.author || (comment.authorType === 'partner' ? (draft.profile.partnerName || '齐司礼') : (draft.profile.myName || '我')), replyToAuthorType: replyTarget.replyAuthorType || comment.authorType || 'me', content, createdAt: Date.now() });
         } else {
           createdCommentId = makeId('comment');
           post.comments.push({ id: createdCommentId, author: draft.profile.myName || '我', authorType: 'me', content, createdAt: Date.now(), replies: [] });

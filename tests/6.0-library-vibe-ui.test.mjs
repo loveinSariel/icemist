@@ -33,7 +33,8 @@ test('主标签栏与氛围感子标签栏有明确高度并完整居中显示',
 });
 
 test('朋友圈评论和回复同字号，且小于朋友圈正文', () => {
-  assert.match(css, /\.moment-comment-list \.moment-comment-text,[\s\S]*?\.moment-comment-list \.moment-comment-reply\s*\{\s*font-size:\s*13px/);
+  assert.match(css, /\.moment-comment-list \.moment-comment-text,[\s\S]*?font-size:\s*13px !important/);
+  assert.match(css, /\.moment-comment-text strong,[\s\S]*?\.moment-reply-content/);
   assert.match(css, /\.moment-post-content\s*\{[^}]*font-size:\s*16px/);
 });
 

@@ -33,12 +33,14 @@ test('chat background, bubble and avatar settings are grouped in one Chat Interf
   assert.match(pane, /聊天头像/);
 });
 
-test('partner replies show same-line dynamic Moments nickname prefix and separate reply text styling', () => {
+test('all Moments replies identify their target using the same bidirectional reply format', () => {
   const js = read('js/modules/social.js');
   const css = read('css/app.css');
-  assert.match(js, /\$\{profile\.partnerName \|\| '齐司礼'\} 回复 \$\{profile\.myName \|\| '我'\}：/);
+  assert.match(js, /const replyPrefix = `\$\{replyAuthor\} 回复 \$\{replyTargetAuthor\}：`/);
+  assert.match(js, /replyToAuthor:/);
+  assert.match(js, /data-reply-target-author=/);
   assert.match(js, /class="moment-reply-content"/);
-  assert.match(css, /\.moment-reply-content\s*\{\s*font-size:inherit/);
+  assert.match(css, /\.moment-comment-list \.moment-comment-text,[\s\S]*?font-size: 13px !important/);
 });
 
 test('message operation menu closes on outside pointer interaction', () => {

@@ -1266,17 +1266,17 @@ body { font-size: var(--font-size, 18px); }
   line-height: 1.35;
 }
 
-/* Moment comments and nested replies share one type scale, below post body text. */
+/* Moment comment text, reply text, and all author/reply labels share one type scale. */
 .moment-comment-list .moment-comment-text,
-.moment-comment-list .moment-comment-reply {
-  font-size: 13px;
-  line-height: 1.6;
-}
+.moment-comment-list .moment-comment-reply,
 .moment-comment-list .moment-comment-text strong,
 .moment-comment-list .moment-comment-reply strong,
 .moment-comment-list .moment-reply-content {
-  font-size: inherit;
+  font-size: 13px !important;
+  line-height: 1.6;
 }
+/* Keep post body visibly larger than every comment/reply label and content. */
+.moment-post-content { font-size: 16px; }
 
 /* Chat header: remark + online indicator on row one, status copy on row two. */
 .chat-header { min-height: calc(70px + var(--safe-top)); }
