@@ -32,7 +32,7 @@ assert.match(html, /data-settings-open="library"/);
 assert.match(app, /panel === 'library'[\s\S]*?icemist:open-library/);
 assert.match(chat, /window.addEventListener\('icemist:open-library'[\s\S]*?showModal\(\)/);
 for (const tab of ['replies', 'vibe', 'notice']) assert.ok(chat.includes(`data-library-main-tab=\"${tab}\"`), `missing library top tab ${tab}`);
-for (const tab of ['pokes', 'statuses', 'mottos', 'openingLines']) assert.ok(chat.includes(`data-vibe-tab=\"${tab}\"`), `missing vibe tab ${tab}`);
+for (const tab of ['pokes', 'statuses', 'mottos']) assert.ok(chat.includes(`data-vibe-tab=\"${tab}\"`), `missing vibe tab ${tab}`);
 assert.ok(chat.includes('data-poke-owner=\"me\"') && chat.includes('data-poke-owner=\"partner\"'), 'both sides have separate poke libraries');
 assert.match(chat, /data-minute-range=\"\$\{key\}\"/, 'minute slider template binds each setting key');
 for (const key of ['replyDelayMin', 'replyDelayMax', 'autoMessageIntervalMinutes', 'qnaDelayMinutes']) {

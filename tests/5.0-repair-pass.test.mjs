@@ -39,7 +39,7 @@ test('appearance chat background, avatar and bubble settings share one tab', () 
 });
 
 test('Milk-style library has atmosphere categories, dual poke owners, edit and duplicate-safe import/export', () => {
-  for (const token of ['data-library-main-tab="replies"','data-library-main-tab="vibe"','data-library-main-tab="notice"','data-vibe-tab="pokes"','data-vibe-tab="statuses"','data-vibe-tab="mottos"','data-vibe-tab="openingLines"','data-poke-owner="me"','data-poke-owner="partner"','data-edit-entry','data-export-library','data-import-library-trigger']) assert.ok(chat.includes(token), token);
+  for (const token of ['data-library-main-tab="replies"','data-library-main-tab="vibe"','data-library-main-tab="notice"','data-vibe-tab="pokes"','data-vibe-tab="statuses"','data-vibe-tab="mottos"','data-poke-owner="me"','data-poke-owner="partner"','data-edit-entry','data-export-library','data-import-library-trigger']) assert.ok(chat.includes(token), token);
   assert.match(config, /myPokes:\s*\[\]/);
   assert.match(config, /myPokes:\s*\{\}/);
   assert.match(chat, /libraries\.myPokes/);

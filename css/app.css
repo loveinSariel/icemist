@@ -1081,8 +1081,8 @@ body { font-size: var(--font-size, 18px); }
 .library-toolbar { display: grid; grid-template-columns: minmax(0,1fr) repeat(3,40px); gap: 7px; align-items: center; }
 .library-toolbar .text-input { min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 14px; }
 .library-toolbar button { min-width: 40px; min-height: 40px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-secondary); }
-.library-subtabs { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
-.library-subtabs button { flex: 0 0 auto; min-height: 38px; padding: 0 13px; border: 0; border-radius: 999px; background: var(--secondary-bg); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.library-subtabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; min-width: 0; padding: 4px 0 8px; }
+.library-subtabs button { min-width: 0; width: 100%; min-height: 38px; padding: 0 4px; border: 0; border-radius: 999px; background: var(--secondary-bg); color: var(--text-secondary); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .library-subtabs button.is-selected { background: var(--accent-deep); color: #fff; }
 .library-owner-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px; border-radius: 14px; background: var(--secondary-bg); }
 .library-owner-tabs button { min-height: 38px; border: 0; border-radius: 11px; background: transparent; color: var(--text-secondary); font-size: 12px; }

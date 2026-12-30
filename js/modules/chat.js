@@ -727,6 +727,9 @@ function renderChatSettings() {
 
 function renderLibraryDialog() {
   const settings = state.get('settings') || {};
+  // Only the three supported vibe categories are exposed in the library UI.
+  // Legacy openingLines data remains untouched for backup/import compatibility.
+  if (!['pokes', 'statuses', 'mottos'].includes(activeLibraryVibeTab)) activeLibraryVibeTab = 'pokes';
   const weightPanel = type => {
     const items = (state.get(`libraries.${type}`) || []).filter(item => !item.isGroupSeed);
     const groups = groupNames([...(state.get(`libraries.${type}`) || [])]);
@@ -766,8 +769,7 @@ function renderLibraryDialog() {
   const vibeContent = activeLibraryVibeTab === 'pokes'
     ? `<div class="library-owner-tabs"><button type="button" data-poke-owner="me" class="${activePokeOwner === 'me' ? 'is-selected' : ''}">我的拍一拍</button><button type="button" data-poke-owner="partner" class="${activePokeOwner === 'partner' ? 'is-selected' : ''}">齐司礼的拍一拍</button></div>${librarySection(pokeType, '拍一拍', activePokeOwner === 'me' ? '只用于我主动拍齐司礼时选择的自定义文案。' : '只用于齐司礼主动拍我时抽取的文案。')}`
     : activeLibraryVibeTab === 'statuses' ? librarySection('statuses', '对方状态', '齐司礼的状态展示内容，使用独立分组和权重。')
-    : activeLibraryVibeTab === 'mottos' ? librarySection('mottos', '顶部格言', '用于桌面或页面顶部的格言文案。')
-    : librarySection('openingLines', '开场动画', '用于开场展示的文案内容。');
+    : librarySection('mottos', '顶部格言', '用于桌面或页面顶部的格言文案。');
   $('#library-content').innerHTML = `
     <nav class="settings-tabs chat-settings-tabs" role="tablist" aria-label="素材库分类">
       <button type="button" role="tab" aria-selected="${activeLibraryMainTab === 'replies'}" class="${activeLibraryMainTab === 'replies' ? 'is-selected' : ''}" data-library-main-tab="replies">回复库</button>
@@ -775,7 +777,7 @@ function renderLibraryDialog() {
       <button type="button" role="tab" aria-selected="${activeLibraryMainTab === 'notice'}" class="${activeLibraryMainTab === 'notice' ? 'is-selected' : ''}" data-library-main-tab="notice">公告</button>
     </nav>
     <section class="chat-settings-pane" data-library-main-pane="replies" ${activeLibraryMainTab !== 'replies' ? 'hidden' : ''}>${librarySection('replies', '主字卡', '普通回复、主动消息、朋友圈、日记、来信与问卷文字题共用主字卡库。')}<section class="library-section"><div class="library-section-heading"><h3>Emoji 素材</h3><span>${emojiItems.length} 条</span></div><div class="library-add-row"><input class="text-input" data-new-text="emoji" placeholder="添加 Emoji 或颜文字"><button type="button" class="primary-button small-button" data-add-entry="emoji">＋ 新增</button></div><div class="library-entries">${emojiRows}</div></section><section class="library-section"><div class="library-section-heading"><h3>图片表情包</h3><span>${stickerItems.length} 张</span></div><label class="soft-button upload-inline" for="sticker-upload-input">选择图片</label><input id="sticker-upload-input" type="file" accept="image/*" multiple hidden><div class="library-entries">${stickerRows}</div></section><section class="library-section"><h3>字卡权重</h3>${weightPanel('replies')}</section></section>
-    <section class="chat-settings-pane" data-library-main-pane="vibe" ${activeLibraryMainTab !== 'vibe' ? 'hidden' : ''}><div class="library-section-heading"><h3>氛围感配置</h3></div><nav class="library-subtabs" aria-label="氛围感分类"><button type="button" data-vibe-tab="pokes" class="${activeLibraryVibeTab === 'pokes' ? 'is-selected' : ''}">拍一拍</button><button type="button" data-vibe-tab="statuses" class="${activeLibraryVibeTab === 'statuses' ? 'is-selected' : ''}">对方状态</button><button type="button" data-vibe-tab="mottos" class="${activeLibraryVibeTab === 'mottos' ? 'is-selected' : ''}">顶部格言</button><button type="button" data-vibe-tab="openingLines" class="${activeLibraryVibeTab === 'openingLines' ? 'is-selected' : ''}">开场动画</button></nav>${vibeContent}${activeLibraryVibeTab === 'pokes' ? (activePokeOwner === 'partner' ? weightPanel('pokes') : '') : activeLibraryVibeTab === 'statuses' ? weightPanel('statuses') : ''}</section>
+    <section class="chat-settings-pane" data-library-main-pane="vibe" ${activeLibraryMainTab !== 'vibe' ? 'hidden' : ''}><div class="library-section-heading"><h3>氛围感配置</h3></div><nav class="library-subtabs" aria-label="氛围感分类"><button type="button" data-vibe-tab="pokes" class="${activeLibraryVibeTab === 'pokes' ? 'is-selected' : ''}">拍一拍</button><button type="button" data-vibe-tab="statuses" class="${activeLibraryVibeTab === 'statuses' ? 'is-selected' : ''}">对方状态</button><button type="button" data-vibe-tab="mottos" class="${activeLibraryVibeTab === 'mottos' ? 'is-selected' : ''}">顶部格言</button></nav>${vibeContent}${activeLibraryVibeTab === 'pokes' ? (activePokeOwner === 'partner' ? weightPanel('pokes') : '') : activeLibraryVibeTab === 'statuses' ? weightPanel('statuses') : ''}</section>
     <section class="chat-settings-pane" data-library-main-pane="notice" ${activeLibraryMainTab !== 'notice' ? 'hidden' : ''}><section class="settings-group"><h3>公告与每日状态</h3><p class="muted-note">公告文案与每日状态在资料与扩展功能中管理，保留原有独立数据池。</p><button type="button" class="primary-button" data-open-announcement-settings>管理公告与状态</button></section></section>`;
 }
 
