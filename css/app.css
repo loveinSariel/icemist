@@ -1186,9 +1186,9 @@ body { font-size: var(--font-size, 18px); }
 .message-action-menu { position:absolute; z-index:8; display:flex; align-items:center; gap:5px; width:max-content; max-width:min(76vw,280px); padding:6px; border:1px solid color-mix(in srgb,var(--border) 80%,transparent); border-radius:13px; background:var(--dialog-bg); box-shadow:0 8px 24px #173b3d22; }
 .message-action-menu[hidden] { display:none !important; }
 .message-action-menu button { min-height:34px; padding:0 11px; border:0; border-radius:9px; background:var(--secondary-bg); color:var(--text-primary); font-size:12px; white-space:nowrap; }
-.moment-comment-reply { font-size:12px; line-height:1.55; }
-.moment-comment-reply strong { font-size:12px; font-weight:700; }
-.moment-comment-reply .moment-reply-content { font-size:12px; font-weight:450; }
+.moment-comment-reply { font-size:13px; line-height:1.6; }
+.moment-comment-reply strong { font-size:inherit; font-weight:700; }
+.moment-comment-reply .moment-reply-content { font-size:inherit; font-weight:450; }
 .library-dialog { width:min(94vw,540px); max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px); }
 .library-dialog-card { max-height:inherit; min-height:0; }
 .library-dialog-body { min-height:0; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
@@ -1224,3 +1224,85 @@ body { font-size: var(--font-size, 18px); }
 .chat-message-body { position:relative; }
 .chat-message.is-mine .message-action-menu { right:0; bottom:calc(100% + 6px); }
 .chat-message.is-partner .message-action-menu { left:0; bottom:calc(100% + 6px); }
+
+/* Icemist 7.0 · narrowly scoped fixes for the five approved UI issues. */
+/* Library navigation: give both tab rows a real vertical box and centered labels. */
+.library-settings-content > .settings-tabs.chat-settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+  min-height: 50px;
+  height: auto;
+  padding: 5px;
+  overflow: visible;
+}
+.library-settings-content > .settings-tabs.chat-settings-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  height: auto;
+  padding: 6px 3px;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex: initial;
+}
+.library-subtabs {
+  align-items: stretch;
+  min-height: 48px;
+  height: auto;
+  padding: 5px 0 8px;
+  overflow: visible;
+}
+.library-subtabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  height: auto;
+  line-height: 1.35;
+}
+
+/* Moment comments and nested replies share one type scale, below post body text. */
+.moment-comment-list .moment-comment-text,
+.moment-comment-list .moment-comment-reply {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.moment-comment-list .moment-comment-text strong,
+.moment-comment-list .moment-comment-reply strong,
+.moment-comment-list .moment-reply-content {
+  font-size: inherit;
+}
+
+/* Chat header: remark + online indicator on row one, status copy on row two. */
+.chat-header { min-height: calc(70px + var(--safe-top)); }
+.chat-partner-meta {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content;
+  grid-template-areas: "remark online" "status status";
+  align-content: center;
+  align-items: center;
+  justify-content: start;
+  column-gap: 8px;
+  row-gap: 3px;
+  min-width: 0;
+}
+.chat-partner-meta #chat-remark { grid-area: remark; min-width: 0; max-width: 100%; }
+.chat-partner-meta .online-status { grid-area: online; white-space: nowrap; }
+.chat-partner-meta .chat-partner-status {
+  grid-area: status;
+  display: block;
+  max-width: min(56vw, 280px);
+  min-width: 0;
+  line-height: 1.35;
+}
+.chat-partner-meta .chat-partner-status[hidden] { display: none !important; }
+@media (max-width: 360px) {
+  .chat-partner-meta { column-gap: 5px; }
+  .chat-partner-meta #chat-remark { font-size: 13px; }
+  .chat-partner-meta .chat-partner-status { max-width: min(54vw, 220px); }
+}

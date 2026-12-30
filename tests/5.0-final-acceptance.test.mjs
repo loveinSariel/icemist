@@ -38,7 +38,7 @@ test('partner replies show same-line dynamic Moments nickname prefix and separat
   const css = read('css/app.css');
   assert.match(js, /\$\{profile\.partnerName \|\| '齐司礼'\} 回复 \$\{profile\.myName \|\| '我'\}：/);
   assert.match(js, /class="moment-reply-content"/);
-  assert.match(css, /\.moment-comment-reply \.moment-reply-content\s*\{\s*font-size:12px/);
+  assert.match(css, /\.moment-reply-content\s*\{\s*font-size:inherit/);
 });
 
 test('message operation menu closes on outside pointer interaction', () => {

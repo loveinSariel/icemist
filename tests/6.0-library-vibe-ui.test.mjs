@@ -23,3 +23,23 @@ test('三个分类标签使用等宽三列且不会横向滚动裁切', () => {
   assert.match(css, /\.library-subtabs button\s*\{[^}]*min-width:\s*0;[^}]*white-space:\s*nowrap;/);
   assert.doesNotMatch(css.match(/\.library-subtabs\s*\{[^}]*\}/)?.[0] ?? '', /overflow-x:\s*auto/);
 });
+
+
+test('主标签栏与氛围感子标签栏有明确高度并完整居中显示', () => {
+  assert.match(css, /\.library-settings-content > \.settings-tabs\.chat-settings-tabs\s*\{[^}]*min-height:\s*50px/);
+  assert.match(css, /\.library-settings-content > \.settings-tabs\.chat-settings-tabs button\s*\{[^}]*min-height:\s*40px/);
+  assert.match(css, /\.library-subtabs\s*\{[^}]*min-height:\s*48px/);
+  assert.match(css, /\.library-subtabs button\s*\{[^}]*min-height:\s*40px/);
+});
+
+test('朋友圈评论和回复同字号，且小于朋友圈正文', () => {
+  assert.match(css, /\.moment-comment-list \.moment-comment-text,[\s\S]*?\.moment-comment-list \.moment-comment-reply\s*\{\s*font-size:\s*13px/);
+  assert.match(css, /\.moment-post-content\s*\{[^}]*font-size:\s*16px/);
+});
+
+test('聊天顶部备注和在线状态同一行，状态文案位于第二行', () => {
+  assert.match(css, /grid-template-areas:\s*"remark online"\s*"status status"/);
+  assert.match(css, /#chat-remark\s*\{\s*grid-area:\s*remark/);
+  assert.match(css, /\.online-status\s*\{\s*grid-area:\s*online/);
+  assert.match(css, /\.chat-partner-status\s*\{\s*grid-area:\s*status/);
+});
