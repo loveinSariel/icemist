@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#d0f2f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Icemist">
+  <meta name="description" content="Icemist 5.0 — 一份属于两个人的传讯记录。">
+  <title>Icemist 5.0</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="./favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <main id="screen-home" class="screen screen-home is-active" data-screen="home" aria-label="桌面" tabindex="-1">
+      <header class="home-topbar">
+        <time id="clock-time" class="home-time">--:--</time>
+        <div class="home-wordmark">
+          <span class="wordmark-main">好时礼颂</span>
+          <span class="wordmark-sub">Sariel &amp; Yogurt</span>
+        </div>
+        <time id="clock-date" class="home-date">----年--月--日</time>
+      </header>
+
+      <div class="home-scroll-content">
+
+
+      <section class="couple-card" aria-label="情侣纪念卡片">
+        <div class="couple-card-glass">
+          <button class="icon-button card-edit" type="button" data-action="edit-couple-card" aria-label="编辑情侣名片">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5 0 3.5 3.5 0L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg>
+            <span>编辑</span>
+          </button>
+          <div class="couple-avatars">
+            <div class="avatar avatar-couple" id="home-partner-avatar"><span>齐</span></div>
+            <span class="couple-heart" aria-hidden="true">♥</span>
+            <div class="avatar avatar-couple" id="home-my-avatar"><span>我</span></div>
+          </div>
+          <p class="couple-names"><span id="home-partner-name">齐司礼</span><i>×</i><span id="home-my-name">我</span></p>
+          <div class="together-count"><span>在一起的第</span><strong id="together-days">—</strong><span>天</span></div>
+          <p class="together-start" id="together-start">设置一个属于我们的纪念日</p>
+        </div>
+      </section>
+
+
+
+      <nav class="home-grid" aria-label="功能入口">
+        <button class="home-tile" type="button" data-go="chat"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-5 4v-4.8A3.5 3.5 0 0 1 4 11.5v-6Z"/><path d="M8 8h8M8 11h5"/></svg></span><span>聊天</span></button>
+        <button class="home-tile" type="button" data-go="moments"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>朋友圈</span></button>
+        <button class="home-tile" type="button" data-go="envelope"><span class="tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>信箱</span></button>
+        <button class="home-tile" type="button" data-go="diary"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M5 3.5h6.5A2.5 2.5 0 0 1 14 6v15H7a2 2 0 0 1-2-2V3.5Z"/><path d="M19 3.5h-2.5A2.5 2.5 0 0 0 14 6v15h5a1 1 0 0 0 1-1V4.5a1 1 0 0 0-1-1Z"/></svg></span><span>日记</span></button>
+        <button class="home-tile" type="button" data-go="games"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1 3.2a2 2 0 0 1-3.1 1l-2.2-1.6h-5l-2.2 1.6a2 2 0 0 1-3.1-1l-1-3.2A4 4 0 0 1 7 8Z"/><path d="M8 10.5v4M6 12.5h4M16.5 11.5h.01M18.5 13.5h.01"/></svg></span><span>游戏</span></button>
+        <button class="home-tile" type="button" data-go="anniversary"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10A4.5 4.5 0 0 1 12 7.3 4.5 4.5 0 0 1 19.5 10C19.5 15.5 12 20 12 20Z"/><path d="M12 2v2M4 4l1.5 1.5M20 4l-1.5 1.5"/></svg></span><span>重要日</span></button>
+        <button class="home-tile" type="button" data-go="divination"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M19.5 15.5A8 8 0 0 1 8.5 4.5 8.5 8.5 0 1 0 19.5 15.5Z"/><path d="m17.5 3 .7 1.8L20 5.5l-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg></span><span>运势占卜</span></button>
+        <button class="home-tile" type="button" data-go="settings"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.6a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-3l-.2-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.6-1.5-2.6 1.1-.9a7.4 7.4 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.6a7.8 7.8 0 0 1 1.6-.9l.2-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.6 1.5 2.6-1.1.9a7.4 7.4 0 0 1 0 1.8Z"/></svg></span><span>设置</span></button>
+      </nav>
+      <section class="daily-announcement-card" aria-label="每日公告">
+        <div class="announcement-heading"><div><span class="announcement-eyebrow">A LITTLE MORNING NOTE</span><strong>每日公告</strong></div><button type="button" class="announcement-refresh" data-action="refresh-weather">刷新天气</button></div>
+        <p id="daily-announcement-text" class="announcement-main-text">公告文案库还是空的，可以在设置里添加自己的早安问候。</p>
+        <p id="daily-announcement-status" class="announcement-status-text">状态库尚未添加内容</p>
+        <div class="announcement-weather-row" id="daily-announcement-weather"><span class="weather-symbol">☁</span><span><strong>天气还没有设置</strong><small>在设置里选择地区后，可查看实时天气</small></span></div>
+        <button type="button" class="announcement-edit-link" data-action="edit-announcement">管理公告内容与天气地区　›</button>
+      </section>
+      </div>
+      <p class="home-footnote">点「聊天」进入传讯 · 数据保存在本机</p>
+    </main>
+
+    <section id="screen-chat" class="screen feature-screen" hidden aria-hidden="true" data-screen="chat" tabindex="-1" aria-label="聊天">
+      <header class="feature-header chat-header">
+        <button class="back-button" type="button" data-go="home" aria-label="返回桌面">‹</button>
+        <div class="chat-partner-block">
+          <div class="avatar avatar-small" id="chat-partner-avatar"><span>齐</span></div>
+          <div class="chat-partner-meta"><button type="button" class="chat-remark-edit" id="chat-remark" data-action="edit-chat-remark" aria-label="点击修改聊天备注">齐司礼</button><span class="online-status"><i id="chat-status-dot"></i><span id="chat-status-text">在线</span></span><small id="chat-partner-status" class="chat-partner-status" hidden></small></div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" type="button" data-action="open-qna" aria-label="问狐狐"><svg viewBox="0 0 24 24"><path d="M5 5h14v11H9l-4 3V5Z"/><path d="M9 9a3 3 0 1 1 5.2 2c-.9.9-2.2 1.2-2.2 2.5M12 16.5h.01"/></svg></button>
+          <button class="icon-button" type="button" data-action="open-search" aria-label="搜索聊天"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg></button>
+        </div>
+      </header>
+      <div class="chat-workspace">
+        <div class="chat-message-list" id="chat-message-list" aria-live="polite"></div>
+        <div id="chat-typing-indicator" class="chat-typing-indicator" hidden><span></span><span></span><span></span><em>正在输入…</em></div>
+        <div class="chat-action-bar" aria-label="聊天快捷功能">
+          <button class="chat-action-icon" type="button" data-action="voice-call" aria-label="语音通话"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 9 3.3l2 4.7-1.7 1.6a14.5 14.5 0 0 0 5.1 5.1l1.6-1.7 4.7 2-.5 2.4a2 2 0 0 1-2.2 1.6A16.6 16.6 0 0 1 4.9 6a2 2 0 0 1 1.7-2.2Z"/></svg><span>语音通话</span></button>
+          <label class="chat-action-icon" for="chat-image-input" aria-label="发送图片"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m5 18 5-5 3 3 2-2 4 4"/></svg><span>图片</span></label>
+          <button class="chat-action-icon" type="button" data-action="open-my-poke" aria-label="拍一拍"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.6 1.6 0 0 1 3.2 0v5-6a1.6 1.6 0 0 1 3.2 0v6-4a1.6 1.6 0 0 1 3.2 0v7l1.1-1.2a1.8 1.8 0 0 1 2.6 2.4l-4.4 5a4 4 0 0 1-3 1.4h-2.2a4 4 0 0 1-3.3-1.7L5.1 14a1.8 1.8 0 0 1 2.9-2.1L8 13Z"/></svg><span>拍一拍</span></button>
+          <button class="chat-action-icon" type="button" data-action="open-emoji" aria-label="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.3 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><span>表情包</span></button>
+          <button class="chat-action-icon" type="button" data-action="continue-partner" aria-label="让齐司礼继续说"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01" stroke-width="3"/></svg><span>继续说</span></button>
+        </div>
+        <input id="chat-image-input" type="file" accept="image/*" hidden>
+        <form id="chat-compose-form" class="chat-compose-form">
+          <textarea id="chat-compose-input" rows="1" maxlength="2000" placeholder="发消息…" aria-label="消息内容"></textarea>
+          <button class="primary-button chat-send-button" type="submit">发送</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-envelope" class="screen feature-screen" hidden aria-hidden="true" data-screen="envelope" tabindex="-1" aria-label="信箱">
+      <header class="feature-header"><button class="back-button" data-go="home" aria-label="返回桌面">‹</button><h1>好想告诉礼</h1><span class="header-spacer"></span></header>
+      <div class="ribbon-banner envelope-banner"><div class="banner-mark">✉</div><strong>信 封 投 递</strong><span>LETTERS · CORRESPONDENCE</span></div>
+      <div class="page-body envelope-body">
+        <div class="segmented-tabs" role="tablist" aria-label="信件分类"><button class="is-selected" type="button" data-envelope-tab="outbox" aria-selected="true">➤ 寄出的信</button><button type="button" data-envelope-tab="inbox">↗ 收到的信</button></div>
+        <div id="envelope-list" class="empty-state"><div class="empty-icon">✉</div><strong>还没有寄出任何信件</strong><p>提笔写下心意，寄送给Ta吧～</p></div>
+      </div>
+      <div class="bottom-action-wrap"><button class="primary-button bottom-action" type="button" data-action="compose-letter">✎　提笔写信</button></div>
+    </section>
+
+    <section id="screen-diary" class="screen feature-screen" hidden aria-hidden="true" data-screen="diary" tabindex="-1" aria-label="日记">
+      <header class="feature-header"><button class="back-button" data-go="home" aria-label="返回桌面">‹</button><h1>小狐小狐几点了</h1><span class="header-spacer"></span></header>
+      <div class="page-body diary-body">
+        <div class="segmented-tabs diary-tabs" role="tablist" aria-label="日记分类"><button class="is-selected" type="button" data-diary-tab="mine" aria-selected="true">我的日记</button><button type="button" data-diary-tab="partner" aria-selected="false">齐司礼的日记</button></div>
+        <p id="partner-diary-note" class="partner-diary-note" hidden></p><button class="wide-glass-button" type="button" data-action="new-diary">＋ 写新日记</button>
+        <div id="diary-list" class="empty-state diary-empty"><strong>还没有写过日记</strong><p>点上方「写新日记」记录今天吧</p></div>
+      </div>
+    </section>
+
+    <section id="screen-moments" class="screen feature-screen" hidden aria-hidden="true" data-screen="moments" tabindex="-1" aria-label="朋友圈">
+      <header class="feature-header"><button class="back-button" data-go="home" aria-label="返回桌面">‹</button><h1>与礼共朝夕</h1><button class="icon-button moments-notification-button" type="button" data-action="moments-notifications" aria-label="通知"><span id="moments-notification-dot" class="moments-notification-dot" hidden></span><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button></header>
+      <div class="moments-cover" id="moments-cover"><label class="cover-edit-button" for="moment-cover-input">更换封面</label><input id="moment-cover-input" type="file" accept="image/*" hidden></div>
+      <div class="page-body moments-body">
+        <div class="profile-row"><div class="avatar profile-avatar" id="moments-avatar"><span>我</span></div><div class="profile-copy"><strong id="moments-name">我</strong><p id="moments-bio">愿每一次传讯，都有回响。</p><span class="profile-tag">跟随主头像</span></div><button class="text-button" type="button" data-action="edit-moments-profile">编辑资料</button></div>
+        <form id="moment-compose-form" class="compose-card"><label class="sr-only" for="moment-compose">分享此刻的心情</label><textarea id="moment-compose" name="content" rows="3" maxlength="1200" placeholder="分享此刻的心情…"></textarea><div id="moment-image-preview" class="moment-image-preview"></div><div class="compose-actions"><div class="compose-upload-group"><label class="soft-button" for="moment-image-input">▧ 添加图片</label><input id="moment-image-input" type="file" accept="image/*" multiple hidden><small id="moment-image-count">最多添加 6 张图片</small></div><button class="primary-button small-button" type="submit">发布</button></div></form>
+        <div id="moments-list" class="empty-state moments-empty"><div class="empty-icon">▣</div><strong>还没有动态，发第一条吧</strong></div>
+      </div>
+    </section>
+
+    <section id="screen-games" class="screen feature-screen" hidden aria-hidden="true" data-screen="games" tabindex="-1" aria-label="游戏">
+      <header class="feature-header"><button class="back-button" data-go="home" aria-label="返回桌面">‹</button><h1>棋逢对手</h1><span class="header-spacer"></span></header>
+      <div class="page-body games-body" id="games-content"><p class="section-intro">留一点时间，和他玩一局。</p>
+        <p class="muted-note">正在准备棋盘和游戏记录…</p>
+      </div>
+    </section>
+
+    <section id="screen-anniversary" class="screen feature-screen" hidden aria-hidden="true" data-screen="anniversary" tabindex="-1" aria-label="重要日">
+      <header class="feature-header"><button class="back-button" type="button" data-go="home" aria-label="返回桌面">‹</button><h1>时光有迹</h1><button class="icon-button" data-action="add-anniversary" aria-label="添加重要日">＋</button></header>
+      <div class="page-body anniversary-body"><div id="anniversary-summary"></div><div class="anniversary-list-heading"><strong>我们的重要日</strong><span>每一段时间都值得收藏</span></div><div id="anniversary-list" class="anniversary-list"></div><button class="primary-button anniversary-add-button" type="button" data-action="add-anniversary">＋ 添加重要日</button></div>
+    </section>
+
+    <section id="screen-divination" class="screen feature-screen" hidden aria-hidden="true" data-screen="divination" tabindex="-1" aria-label="运势占卜">
+      <header class="feature-header"><button class="back-button" type="button" data-go="home" aria-label="返回桌面">‹</button><h1>星月寄语</h1><span class="header-spacer"></span></header>
+      <div class="page-body divination-body">
+        <div class="segmented-tabs divination-tabs" role="tablist" aria-label="占卜分类"><button type="button" class="is-selected" data-divination-tab="daily" aria-selected="true">每日运势</button><button type="button" data-divination-tab="tarot" aria-selected="false">塔罗</button><button type="button" data-divination-tab="lenormand" aria-selected="false">雷诺曼</button><button type="button" data-divination-tab="history" aria-selected="false">历史记录</button></div>
+        <div id="divination-result-root">
+          <section class="divination-panel" data-divination-panel="daily"><div class="divination-panel-heading"><strong>今日的三张指引牌</strong><small>每日只生成一组，零点后更新</small></div><div id="daily-fortune-content"></div></section>
+          <section class="divination-panel" data-divination-panel="tarot" hidden><div class="divination-panel-heading"><strong>塔罗占卜</strong><small>78 张牌 · 支持正位与逆位</small></div><label class="field-label" for="tarot-question">想问的问题（可以留空）</label><textarea id="tarot-question" class="text-input" rows="2" maxlength="300" placeholder="把想了解的事情写下来…"></textarea><label class="field-label" for="tarot-spread">选择牌阵</label><select id="tarot-spread" class="text-input"><option value="single">单张牌 · 当下</option><option value="three">三张牌 · 过去 / 现在 / 未来</option></select><button class="primary-button divination-draw-button" type="button" data-action="draw-tarot">洗牌并抽取</button><div id="tarot-result" class="divination-result"></div></section>
+          <section class="divination-panel" data-divination-panel="lenormand" hidden><div class="divination-panel-heading"><strong>雷诺曼占卜</strong><small>默认 36 张经典牌组，也可选择扩展牌组</small></div><label class="field-label" for="lenormand-question">想问的问题（可以留空）</label><textarea id="lenormand-question" class="text-input" rows="2" maxlength="300" placeholder="写下想寻找线索的事情…"></textarea><div class="divination-form-grid"><label class="field-label" for="lenormand-deck-size">牌组</label><label class="field-label" for="lenormand-count">抽牌张数</label><select id="lenormand-deck-size" class="text-input"><option value="36">36 张经典牌组</option><option value="40">40 张扩展牌组</option></select><select id="lenormand-count" class="text-input"><option value="1">单张</option><option value="3">三张</option><option value="5">五张</option></select></div><button class="primary-button divination-draw-button" type="button" data-action="draw-lenormand">开始抽牌</button><div id="lenormand-result" class="divination-result"></div></section>
+          <section class="divination-panel" data-divination-panel="history" hidden><div class="divination-panel-heading"><strong>占卜历史</strong><button class="text-button" type="button" data-action="clear-divination-history">清空记录</button></div><div id="divination-history-list"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen feature-screen" hidden aria-hidden="true" data-screen="settings" tabindex="-1" aria-label="设置">
+      <header class="feature-header"><button class="back-button" data-go="home" aria-label="返回桌面">‹</button><h1>藏于细节</h1><span class="header-spacer"></span></header>
+      <div class="page-body settings-body">
+        <div id="settings-overview" class="settings-overview">
+          <button type="button" class="settings-module-card" data-settings-open="appearance"><span class="settings-module-icon">◈</span><span><strong>美化设置</strong><small>主题配色、背景、气泡、头像与字体</small></span><b>›</b></button>
+          <button type="button" class="settings-module-card" data-settings-open="chat" data-settings-tab="passive"><span class="settings-module-icon">♡</span><span><strong>自定义回复</strong><small>主动与被动回复、消息撤回、朋友圈、日记与来信</small></span><b>›</b></button>
+          <button type="button" class="settings-module-card" data-settings-open="library"><span class="settings-module-icon">▧</span><span><strong>字卡与素材库</strong><small>主字卡、拍一拍、状态、Emoji 与表情包</small></span><b>›</b></button>
+          <button type="button" class="settings-module-card" data-settings-open="advanced"><span class="settings-module-icon">⌘</span><span><strong>资料与扩展功能</strong><small>情侣资料、每日公告、状态与天气</small></span><b>›</b></button>
+          <button type="button" class="settings-module-card" data-settings-open="data"><span class="settings-module-icon">▣</span><span><strong>系统与数据</strong><small>完整备份、旧数据迁移与存储用量</small></span><b>›</b></button>
+        </div>
+
+        <section class="settings-subpage" tabindex="-1" data-settings-panel="appearance" hidden>
+          <button type="button" class="settings-back-link" data-settings-back>‹ 返回设置</button>
+          <div class="settings-panel-heading"><span class="eyebrow">APPEARANCE STUDIO</span><h2>美化设置</h2><p>把每个页面都装饰成你喜欢的样子。</p></div>
+          <nav class="settings-tabs appearance-tabs" role="tablist" aria-label="美化设置分类">
+            <button type="button" class="is-selected" role="tab" aria-selected="true" data-pref-tab-group="appearance" data-pref-tab="theme">主题配色</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="appearance" data-pref-tab="desktop">桌面背景</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="appearance" data-pref-tab="chat-interface">聊天界面</button>
+          </nav>
+          <section class="settings-pref-pane" data-pref-pane-group="appearance" data-pref-pane="theme">
+            <section class="settings-group"><h3>全站颜色自由搭配</h3><p class="muted-note">青绿色仅为默认主题。你可以分别修改主页、聊天、朋友圈、游戏、设置和弹窗等区域的颜色，并保存为自己的主题方案。</p><div id="theme-fields" class="theme-fields"></div><label class="field-label" for="setting-font-family">全站字体</label><select id="setting-font-family" class="text-input"><option value="milk">思源宋体</option><option value="system">系统默认</option><option value="serif">宋体 / 衬线</option><option value="rounded">圆润字体</option></select><label class="field-label" for="setting-font-size">全站字号 <output id="font-size-output">18px</output></label><input id="setting-font-size" class="range-input" type="range" min="14" max="24" step="1" value="18"></section>
+            <section class="settings-group"><h3>保存外观方案</h3><div class="scheme-save-row"><input id="scheme-name" name="schemeName" class="text-input" placeholder="给这套外观起个名字"><button class="primary-button small-button" data-action="save-scheme" type="button">保存方案</button></div><div id="theme-schemes" class="scheme-list"></div></section>
+          </section>
+          <section class="settings-pref-pane" data-pref-pane-group="appearance" data-pref-pane="desktop" hidden>
+            <section class="settings-group"><h3>主页桌面背景</h3><label class="field-label" for="setting-background-mode">背景类型</label><select id="setting-background-mode" class="text-input"><option value="solid">纯色背景</option><option value="gradient">渐变背景</option><option value="image">自定义图片</option></select><div id="gradient-fields" class="gradient-fields"><label class="color-field color-inline-control"><span>渐变颜色一</span><span class="color-preview-chip" id="gradient-preview-a" style="--color-preview:#d0f2f3"></span><input class="color-hex-input" type="text" id="gradient-color-a" name="gradientColorA" value="#d0f2f3" maxlength="7" spellcheck="false" aria-label="渐变颜色一十六进制颜色"></label><label class="color-field color-inline-control"><span>渐变颜色二</span><span class="color-preview-chip" id="gradient-preview-b" style="--color-preview:#e5f7f5"></span><input class="color-hex-input" type="text" id="gradient-color-b" name="gradientColorB" value="#e5f7f5" maxlength="7" spellcheck="false" aria-label="渐变颜色二十六进制颜色"></label></div><div class="upload-setting-row"><span>桌面背景图片</span><label class="soft-button" for="background-image-input">上传图片</label><input id="background-image-input" name="desktopBackgroundImage" type="file" accept="image/*" hidden></div><div id="setting-background-preview" class="appearance-image-preview" hidden></div><button class="soft-button" type="button" data-action="clear-background">恢复纯色背景</button></section>
+          </section>
+          <section class="settings-pref-pane" data-pref-pane-group="appearance" data-pref-pane="chat-interface" hidden>
+            <section class="settings-group"><h3>聊天背景</h3><p class="muted-note">仅更换聊天消息区域背景，不影响桌面和其他页面。</p><div class="upload-setting-row"><span>聊天背景图片</span><label class="soft-button" for="chat-background-image-input">上传图片</label><input id="chat-background-image-input" name="chatBackgroundImage" type="file" accept="image/*" hidden></div><div id="setting-chat-background-preview" class="appearance-image-preview" hidden></div><button class="soft-button" type="button" data-action="clear-chat-background">移除聊天背景</button></section>
+            <section class="settings-group"><h3>聊天气泡样式</h3><label class="field-label" for="setting-bubble-style">气泡质感</label><select id="setting-bubble-style" class="text-input"><option value="glass">柔和玻璃</option><option value="solid">纯色圆润</option><option value="soft">轻柔描边</option></select><div class="upload-setting-row"><span>齐司礼左侧气泡底图</span><label class="soft-button" for="received-bubble-image-input">上传图片</label><input id="received-bubble-image-input" name="receivedBubbleImage" type="file" accept="image/*" hidden></div><div id="setting-received-bubble-preview" class="appearance-image-preview bubble-preview" hidden></div><button class="soft-button" type="button" data-action="clear-received-bubble">恢复齐司礼默认气泡</button><div class="upload-setting-row"><span>我的右侧气泡底图</span><label class="soft-button" for="sent-bubble-image-input">上传图片</label><input id="sent-bubble-image-input" name="sentBubbleImage" type="file" accept="image/*" hidden></div><div id="setting-sent-bubble-preview" class="appearance-image-preview bubble-preview is-sent" hidden></div><button class="soft-button" type="button" data-action="clear-sent-bubble">恢复我的默认气泡</button><p class="muted-note">左右气泡分别使用两张图片。图片会尽量铺满气泡区域，同时保留文字和换行。</p></section>
+            <section class="settings-group"><h3>聊天头像</h3>
+              <label class="avatar-setting-toggle"><span><strong>显示聊天头像</strong><small>在消息旁显示双方头像</small></span><input id="setting-chat-avatar-enabled" type="checkbox" checked></label>
+              <label class="avatar-setting-toggle"><span><strong>每条消息都显示头像</strong><small>关闭后，同一方连续消息只显示首条头像</small></span><input id="setting-chat-avatar-always" type="checkbox" checked></label>
+              <div class="avatar-setting-control"><label class="field-label" for="setting-chat-avatar-size">头像尺寸 <output id="setting-chat-avatar-size-value">40px</output></label><input id="setting-chat-avatar-size" class="range-input" type="range" min="24" max="48" step="1" value="40"></div>
+              <div class="avatar-setting-control"><span class="field-label">头像对齐方式</span><div class="avatar-align-options"><button type="button" data-avatar-align="top" class="is-selected">↑ 顶部</button><button type="button" data-avatar-align="center">↕ 居中</button><button type="button" data-avatar-align="bottom">↓ 底部</button></div></div>
+              <div class="avatar-setting-control"><span class="field-label">头像形状</span><div class="avatar-align-options"><button type="button" data-avatar-shape="circle" class="is-selected">● 圆形</button><button type="button" data-avatar-shape="square">■ 方形</button></div></div>
+              <div class="avatar-setting-control" id="avatar-corner-control" hidden><label class="field-label" for="setting-chat-avatar-radius">方形圆角 <output id="setting-chat-avatar-radius-value">8px</output></label><input id="setting-chat-avatar-radius" class="range-input" type="range" min="0" max="24" step="1" value="8"></div>
+              <div class="avatar-live-preview"><small>实时预览</small><div class="avatar-preview-row"><div class="chat-avatar"><span>齐</span></div><div class="chat-bubble">你是我朝夕相伴触手可及的虚拟</div></div><div class="avatar-preview-row is-mine"><div class="chat-bubble">你是我未曾拥有无法捕捉的亲昵</div><div class="chat-avatar"><span>我</span></div></div></div>
+              <div class="upload-setting-row"><span>我的头像</span><label class="soft-button" for="my-avatar-input">上传图片</label><input id="my-avatar-input" name="myAvatar" type="file" accept="image/*" hidden></div><div id="setting-my-avatar-preview" class="appearance-image-preview avatar-preview" hidden></div><button type="button" class="text-button" data-action="clear-my-avatar">恢复默认头像</button><div class="upload-setting-row"><span>齐司礼头像</span><label class="soft-button" for="partner-avatar-input">上传图片</label><input id="partner-avatar-input" name="partnerAvatar" type="file" accept="image/*" hidden></div><div id="setting-partner-avatar-preview" class="appearance-image-preview avatar-preview" hidden></div><button type="button" class="text-button" data-action="clear-partner-avatar">恢复默认头像</button><label class="field-label" for="setting-my-avatar-frame">我的头像框</label><select id="setting-my-avatar-frame" class="text-input"><option value="none">无装饰</option><option value="mint">薄荷描边</option><option value="gold">香槟金描边</option><option value="flower">花朵装饰</option></select><label class="field-label" for="setting-partner-avatar-frame">齐司礼头像框</label><select id="setting-partner-avatar-frame" class="text-input"><option value="none">无装饰</option><option value="mint">薄荷描边</option><option value="gold">香槟金描边</option><option value="flower">花朵装饰</option></select></section>
+          </section>
+        </section>
+
+        <section class="settings-subpage" tabindex="-1" data-settings-panel="chat" hidden>
+          <button type="button" class="settings-back-link" data-settings-back>‹ 返回设置</button>
+          <div class="settings-panel-heading"><span class="eyebrow">CHAT PREFERENCES</span><h2>聊天设置</h2><p>消息节奏、字卡和表情素材都在这里管理。</p></div>
+          <div id="chat-settings-content" class="chat-settings-content"></div>
+        </section>
+
+        <section class="settings-subpage" tabindex="-1" data-settings-panel="advanced" hidden>
+          <button type="button" class="settings-back-link" data-settings-back>‹ 返回设置</button>
+          <div class="settings-panel-heading"><span class="eyebrow">ADVANCED FEATURES</span><h2>高级功能</h2><p>把资料、主动内容和桌面信息分开管理。</p></div>
+          <nav class="settings-tabs advanced-tabs" role="tablist" aria-label="高级功能分类">
+            <button type="button" role="tab" aria-selected="true" class="is-selected" data-pref-tab-group="advanced" data-pref-tab="profile">个人资料</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="advanced" data-pref-tab="announcement">公告文案</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="advanced" data-pref-tab="status">每日状态</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="advanced" data-pref-tab="weather">天气地区</button>
+          </nav>
+          <section class="settings-pref-pane" data-pref-pane-group="advanced" data-pref-pane="profile">
+            <section class="settings-group"><h3>个人资料</h3><label class="field-label" for="setting-my-name">我的昵称</label><input id="setting-my-name" name="profileMyName" class="text-input" maxlength="24"><label class="field-label" for="setting-partner-name">齐司礼名称</label><input id="setting-partner-name" name="profilePartnerName" class="text-input" maxlength="24"><p class="muted-note">这里修改的是聊天与朋友圈使用的昵称，主页情侣名片昵称请单独编辑。</p></section>
+          </section>
+          <section class="settings-pref-pane" data-pref-pane-group="advanced" data-pref-pane="announcement" hidden><section class="settings-group announcement-settings-group"><h3>每日公告文案</h3><p class="muted-note">公告文案库由你自行维护，未添加内容时不会自动生成虚构问候。</p><label class="field-label" for="announcement-text-input">添加早安问候 / 公告文案</label><div class="announcement-add-row"><input id="announcement-text-input" name="announcementText" class="text-input" maxlength="240" placeholder="写下一条你希望首页显示的文案"><button class="primary-button small-button" type="button" data-ann-add-text>添加</button></div><div id="announcement-text-list" class="announcement-library-list"></div></section></section>
+          <section class="settings-pref-pane" data-pref-pane-group="advanced" data-pref-pane="status" hidden><section class="settings-group announcement-settings-group"><h3>每日状态</h3><p class="muted-note">状态库由你自行维护，每天从已有内容中抽取。</p><label class="field-label" for="announcement-status-input">添加每日状态</label><div class="announcement-add-row"><input id="announcement-status-input" name="announcementStatus" class="text-input" maxlength="80" placeholder="例如：今天心情不错"><button class="primary-button small-button" type="button" data-ann-add-status>添加</button></div><div id="announcement-status-list" class="announcement-library-list"></div></section></section>
+          <section class="settings-pref-pane" data-pref-pane-group="advanced" data-pref-pane="weather" hidden><section class="settings-group"><h3>天气地区</h3><p class="muted-note">天气通过 Open-Meteo 获取在线天气数据。</p><div class="weather-location-settings"><label class="field-label" for="announcement-location-query">天气地区</label><div class="announcement-add-row"><input id="announcement-location-query" name="weatherLocation" class="text-input" maxlength="60" placeholder="输入城市或地区名称"><button class="soft-button small-button" type="button" data-weather-search>搜索</button></div><p id="announcement-location-current" class="muted-note">尚未选择地区</p><div id="announcement-location-results" class="weather-location-results"></div><p id="announcement-weather-update" class="muted-note">尚未获取天气</p><button class="soft-button" type="button" data-action="refresh-weather">刷新天气</button><p class="weather-attribution">天气数据由 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> 提供，数据采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可。</p></div></section></section>
+        </section>
+
+        <section class="settings-subpage" tabindex="-1" data-settings-panel="data" hidden>
+          <button type="button" class="settings-back-link" data-settings-back>‹ 返回设置</button>
+          <div class="settings-panel-heading"><span class="eyebrow">DATA & BACKUP</span><h2>数据管理</h2><p>定期备份，保护聊天和你上传的所有内容。</p></div>
+          <nav class="settings-tabs data-tabs" role="tablist" aria-label="数据管理分类">
+            <button type="button" role="tab" aria-selected="true" class="is-selected" data-pref-tab-group="data" data-pref-tab="backup">完整备份</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="data" data-pref-tab="migration">旧版本迁移</button>
+            <button type="button" role="tab" aria-selected="false" data-pref-tab-group="data" data-pref-tab="storage">存储空间</button>
+          </nav>
+          <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="backup"><section class="settings-group data-management-group"><strong class="data-subheading">全量备份</strong><p class="muted-note">完整保存当前全部数据，包括聊天记录、图片、主字卡、分组权重、表情素材、朋友圈、日记、信箱、纪念日、占卜历史、游戏成绩、主题和全部设置。此文件用于完整恢复或迁移。</p><button class="primary-button data-action-button" type="button" data-action="export-full-backup">导出全量备份</button><label class="field-label" for="full-backup-file">导入 Icemist 5.0 / 4.0 / 3.0 全量备份</label><input id="full-backup-file" name="fullBackupFile" class="text-input data-file-input" type="file" accept=".json,application/json"><div id="backup-import-preview" class="data-preview" hidden></div><button id="confirm-backup-import" class="soft-button data-action-button" type="button" disabled>确认导入并替换当前数据</button></section><section class="settings-group data-management-group"><strong class="data-subheading">文本备份</strong><p class="muted-note">备份聊天记录、朋友圈动态与评论、收发信件、双方日记、公告文案、字卡文字及其他可读取的文本内容。不包含图片、语音、视频等媒体附件。文本备份用于阅读与文字存档，不作为全量恢复文件。</p><button class="soft-button data-action-button" type="button" data-action="export-text-backup">导出文本备份</button></section></section>
+          <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="migration" hidden><section class="settings-group data-management-group"><strong class="data-subheading">初版 / 1.0 旧数据迁移</strong><p class="muted-note">如果旧版网站在同一浏览器、同一网址下，可以扫描本机旧存储；也可选择旧版 JSON 备份文件。迁移前会展示识别结果。</p><label class="field-label" for="legacy-backup-file">选择旧版 JSON 备份</label><input id="legacy-backup-file" name="legacyBackupFile" class="text-input data-file-input" type="file" accept=".json,application/json"><button class="soft-button data-action-button" type="button" data-action="scan-legacy">扫描本机旧版本数据</button><div id="legacy-scan-preview" class="data-preview" hidden></div><button id="confirm-legacy-import" class="soft-button data-action-button" type="button" disabled>确认迁移旧版本数据</button></section></section>
+          <section class="settings-pref-pane" data-pref-pane-group="data" data-pref-pane="storage" hidden><section class="settings-group data-management-group"><strong class="data-subheading">本机存储用量</strong><p id="storage-status" class="storage-status">正在检查存储能力…</p><button class="soft-button" type="button" data-action="show-storage-usage">重新计算存储用量</button></section></section>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div id="moments-notice-banner" class="moments-notice-banner" role="status" aria-live="polite" hidden>
+    <span class="notice-banner-icon">♡</span><span class="notice-banner-copy"><strong id="moments-notice-title">朋友圈有新消息</strong><small id="moments-notice-text">有一条新的互动消息。</small></span>
+  </div>
+  <dialog id="social-dialog" class="app-dialog social-dialog">
+    <div class="dialog-card social-dialog-card">
+      <div class="dialog-heading"><div><span class="eyebrow" id="social-dialog-eyebrow">A LITTLE MEMORY</span><h2 id="social-dialog-title">记录</h2></div><button class="icon-button" type="button" data-social-close aria-label="关闭">×</button></div>
+      <div id="social-dialog-body" class="social-dialog-body"></div>
+      <div id="social-dialog-actions" class="dialog-actions"><button class="soft-button" type="button" data-social-close>关闭</button></div>
+    </div>
+  </dialog>
+  <dialog id="qna-dialog" class="app-dialog"><form method="dialog" id="qna-form" class="dialog-card"><div class="dialog-heading"><div><span class="eyebrow">A LITTLE QUESTION</span><h2>问狐狐</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div><div id="qna-content" class="dialog-fields"></div><div class="dialog-actions"><button class="soft-button" value="cancel">取消</button><button class="primary-button" id="qna-submit" value="default">发送问题</button></div></form></dialog>
+  <dialog id="library-dialog" class="app-dialog library-dialog"><div class="dialog-card library-dialog-card"><div class="dialog-heading"><div><span class="eyebrow">LIBRARY · COLLECTION</span><h2>字卡与氛围感配置</h2></div><button class="icon-button" type="button" data-library-close aria-label="关闭">×</button></div><div id="library-content" class="library-settings-content library-dialog-body"></div><div class="library-dialog-footer"><button type="button" class="primary-button" data-library-bottom-add>＋ 新增</button><button type="button" class="soft-button" data-library-close>关闭</button></div></div></dialog>
+  <dialog id="chat-tool-dialog" class="app-dialog chat-tool-dialog"><div class="dialog-card"><div class="dialog-heading"><div><span class="eyebrow" id="chat-tool-eyebrow">CHAT · TOOLS</span><h2 id="chat-tool-title">聊天工具</h2></div><button class="icon-button" type="button" data-tool-close aria-label="关闭">×</button></div><div id="chat-tool-body" class="dialog-fields"></div><div class="dialog-actions"><button class="soft-button" type="button" data-tool-close>关闭</button></div></div></dialog>
+  <dialog id="editor-dialog" class="app-dialog">
+    <form method="dialog" id="editor-form" class="dialog-card">
+      <div class="dialog-heading"><div><span class="eyebrow" id="editor-eyebrow">WRITE A LITTLE NOTE</span><h2 id="editor-title">写下一点心事</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div>
+      <div id="editor-fields"></div>
+      <div class="dialog-actions"><button class="soft-button" value="cancel">取消</button><button class="primary-button" id="editor-save" value="default">保存</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="feature-dialog" class="app-dialog feature-dialog"><div class="dialog-card"><div class="dialog-heading"><div><span class="eyebrow" id="feature-dialog-eyebrow">A DATE TO REMEMBER</span><h2 id="feature-dialog-title">添加重要日</h2></div><button class="icon-button" type="button" data-feature-close aria-label="关闭">×</button></div><div id="feature-dialog-body" class="dialog-fields"></div><div class="dialog-actions"><button class="soft-button" type="button" data-feature-close>取消</button><button class="primary-button" type="submit" form="anniversary-editor-form">保存</button></div></div></dialog>
+  <div id="voice-call-overlay" class="voice-call-overlay" hidden aria-live="polite">
+    <section class="voice-call-window" aria-label="语音通话">
+      <div class="voice-call-topline"><span>语音通话</span><button type="button" data-call-minimize aria-label="缩小通话窗口">—</button></div>
+      <div id="voice-call-avatar" class="voice-call-avatar"><span>齐</span></div>
+      <strong id="voice-call-remark">齐司礼</strong>
+      <span class="voice-call-state" id="voice-call-state">通话中</span>
+      <time id="voice-call-duration">00:00</time>
+      <div id="voice-call-actions" class="voice-call-actions"><button type="button" class="voice-call-hangup" data-call-hangup>挂断</button></div>
+    </section>
+    <button type="button" class="voice-call-pill" data-call-expand hidden><span id="voice-call-mini-avatar">齐</span><strong id="voice-call-mini-duration">00:00</strong></button>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

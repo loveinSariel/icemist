@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Icemist 5.0 · 好时礼颂",
+  "short_name": "Icemist",
+  "description": "一份属于两个人的传讯记录。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#d0f2f3",
+  "theme_color": "#d0f2f3",
+  "icons": [
+    {"src":"./assets/app-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./assets/app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./assets/app-icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
